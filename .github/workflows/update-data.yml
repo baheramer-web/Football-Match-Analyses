@@ -22,10 +22,14 @@ jobs:
         with:
           node-version: 20
       - name: Fetch results and rebuild table
-        run: node update-data.mjs
+        run: |
+          ls -la
+          node update-data.mjs
+          ls -la data.json || echo 'NO data.json written'
       - name: Commit if changed
         run: |
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
           git add data.json
+          git status --short
           git diff --cached --quiet || (git commit -m "data: update league" && git push)
